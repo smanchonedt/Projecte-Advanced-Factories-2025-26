@@ -1,0 +1,79 @@
+ Programa
+   Configuración de variables
+   AntesDeIniciar
+     Liberación 2FG (71.0)
+     MoverJ
+       Punto_de_pas_10
+   Programa de robot
+     If digital_in[4]≟1
+       Ajustar DO[4]=Encender
+       Ajustar DO[5]=Encender
+       MoverJ
+         Punto_de_paso_8
+       Esperar DI[3]=HI
+       If digital_in[3]≟1
+         Ajustar DO[4]=Apagar
+         Ajustar DO[5]=Apagar
+         Ajustar OK=1
+         Esperar: 2.0
+         If Valor_Y>1
+           Coord_Y=(Valor_Y-65536)/10000
+         If Valor_X>1
+           Coord_X=(Valor_X-65536)/10000
+           global mi_posicio=p[Coord_X, Coord_Y, 0.170, 0, 3.14, 0] Vector=mi_posicio
+         If Material≟1
+           MoverJ
+             Vector
+             MoverL
+               Punto_de_paso_1
+                 Until (tool_contact_detection)
+               Agarre 2FG (33)
+               MoverL
+                 Punto_de_paso_6
+               MoverJ
+                 Punto_de_paso_2
+                 Liberación 2FG (71.0)
+               MoverJ
+                 Punto_de_paso_8
+         ElseIf Material≟2
+           MoverJ
+             Vector
+             MoverL
+               Punto_de_paso_1
+                 Until (tool_contact_detection)
+               Agarre 2FG (33)
+               MoverL
+                 Punto_de_paso_6
+               MoverJ
+                 Punto_de_paso_3
+                 Liberación 2FG (71.0)
+                 MoverJ
+                   Punto_de_paso_8
+         ElseIf Material≟6
+           MoverJ
+             Vector
+             MoverL
+               Punto_de_paso_1
+                 Until (tool_contact_detection)
+               Agarre 2FG (33)
+               MoverL
+                 Punto_de_paso_6
+               MoverJ
+                 Punto_de_paso_7
+                 Liberación 2FG (71.0)
+                 MoverJ
+                   Punto_de_paso_8
+         ElseIf Material≟7
+           MoverJ
+             Vector
+             MoverL
+               Punto_de_paso_1
+                 Until (tool_contact_detection)
+               Agarre 2FG (33)
+               MoverL
+                 Punto_de_paso_6
+               MoverJ
+                 Punto_de_paso_9
+                 Liberación 2FG (71.0)
+               MoverJ
+                 Punto_de_paso_8
